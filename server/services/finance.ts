@@ -1,4 +1,4 @@
-import { Transaction, InsertTransaction, Budget, InsertBudget, Goal, InsertGoal } from '@shared/schema';
+import { Transaction, InsertTransaction, Budget, InsertBudget, Goal, InsertGoal } from '../../shared/schema';
 import { storage } from '../storage';
 import { cache, withCache } from './cache';
 import { APIError } from '../middleware/error';

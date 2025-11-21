@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import type { User } from '@shared/schema';
+import type { User } from '../../shared/schema';
 import jwt from 'jsonwebtoken';
 import { rateLimit } from 'express-rate-limit';
 import csrf from 'csurf';

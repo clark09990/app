@@ -12,7 +12,7 @@ import {
   insertBudgetSchema, 
   insertGoalSchema, 
   insertCategorySchema 
-} from "@shared/schema";
+} from "../shared/schema";
 
 export async function registerRoutes(app: Express, options?: { requireAuth?: boolean }): Promise<Server> {
   const requireAuth = options?.requireAuth ?? false;
@@ -306,7 +306,7 @@ export async function registerRoutes(app: Express, options?: { requireAuth?: boo
   });
 
   // Summary endpoints
-  app.get("/api/summary", async (req: Request, res: Response) => {
+  app.get("/api/summary", protect, async (req: Request, res: Response) => {
     try {
       const userId = (req as any).user?.id ?? "demo-user-1";
       const summary = await storage.getSpendingSummary(userId);

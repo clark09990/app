@@ -9,13 +9,25 @@ import { logger } from '../utils/logger';
 // methods without attempting an actual network connection.
 let dbImpl: any = {};
 
-if (env.DATABASE_URL) {
+// Only initialize real Neon client when a DATABASE_URL is provided and
+// we're not running tests. Tests may set DATABASE_URL to a sentinel value
+// (e.g. `memory://`) or leave it empty; in those cases skip initialization
+// to avoid network calls or noisy errors during test runs.
+if (env.DATABASE_URL && env.NODE_ENV !== 'test' && !env.DATABASE_URL.startsWith('memory://')) {
   try {
     const sql = neon(env.DATABASE_URL);
     dbImpl = drizzle(sql);
   } catch (err) {
     logger.error('Failed to initialize database client:', err);
     dbImpl = {};
+  }
+} else {
+  if (env.NODE_ENV === 'test') {
+    logger.info('Test environment detected; skipping Neon client initialization');
+  } else if (!env.DATABASE_URL) {
+    logger.info('No DATABASE_URL provided; skipping DB initialization');
+  } else if (env.DATABASE_URL.startsWith('memory://')) {
+    logger.info('In-memory DATABASE_URL detected; skipping Neon initialization');
   }
 }
 
@@ -38,8 +50,8 @@ export async function runMigrations() {
 export async function initDatabase() {
   try {
     // Test connection
-    if (!env.DATABASE_URL) {
-      logger.info('No DATABASE_URL provided; skipping DB initialization');
+    if (!env.DATABASE_URL || env.NODE_ENV === 'test' || env.DATABASE_URL.startsWith('memory://')) {
+      logger.info('Skipping DB initialization for test/no-DB mode');
       return db;
     }
 

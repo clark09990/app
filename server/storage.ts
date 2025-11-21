@@ -9,7 +9,7 @@ import {
   type InsertBudget,
   type Goal,
   type InsertGoal,
-} from "@shared/schema";
+} from "../shared/schema";
 import { randomUUID } from "crypto";
 
 // Summary interfaces for API responses

@@ -11,6 +11,12 @@ async function reset() {
     process.exit(1);
   }
 
+  // Skip reset if using in-memory/test marker DATABASE_URL (no real DB to reset)
+  if (env.DATABASE_URL === 'memory://' || !env.DATABASE_URL.includes('postgresql') && !env.DATABASE_URL.includes('postgres')) {
+    console.log('⏭️  Skipping database reset (test environment or in-memory storage detected)');
+    process.exit(0);
+  }
+
   // Try Neon (serverless) client first; fall back to node-postgres for CI/local Postgres
   try {
     logger.info('Resetting test database...');

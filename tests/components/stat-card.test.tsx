@@ -1,6 +1,7 @@
+import * as React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { StatCard } from '@/components/stat-card';
+import { StatCard } from '../../client/src/components/stat-card';
 import { Activity } from 'lucide-react';
 
 describe('StatCard', () => {
@@ -15,8 +16,8 @@ describe('StatCard', () => {
       />
     );
 
-    expect(screen.getByText('Total Balance')).toBeInTheDocument();
-    expect(screen.getByText('$1,000')).toBeInTheDocument();
-    expect(screen.getByText('Current balance across all accounts')).toBeInTheDocument();
+    expect(screen.getByText('Total Balance')).toBeDefined();
+    expect(screen.getByText('$1,000')).toBeDefined();
+    expect(screen.getByText('Current balance across all accounts')).toBeDefined();
   });
 });

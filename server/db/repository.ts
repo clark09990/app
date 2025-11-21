@@ -16,7 +16,7 @@ import {
   type InsertBudget,
   type InsertGoal,
   type InsertCategory
-} from '@shared/schema';
+} from '../../shared/schema';
 import { cache } from '../services/cache';
 import { logger } from '../utils/logger';
 import { APIError } from '../middleware/error';

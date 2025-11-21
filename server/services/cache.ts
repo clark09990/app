@@ -11,8 +11,10 @@ class CacheService {
     // Only create a Redis client if a URL is explicitly provided. When
     // REDIS_URL is empty we prefer a quiet in-memory fallback to avoid
     // noisy connection retries in local/dev environments where Redis may
-    // not be running.
-    if (REDIS_URL) {
+    // not be running. Also create memStore for test environments where
+    // Redis may not be available.
+    const isTestEnv = process.env.NODE_ENV === 'test';
+    if (REDIS_URL && !isTestEnv) {
       this.client = createClient({ url: REDIS_URL });
 
       this.client.on('error', (err) => {
@@ -25,7 +27,7 @@ class CacheService {
         this.isConnected = true;
       });
     } else {
-      // Provide memStore when Redis not configured
+      // Provide memStore when Redis not configured or in test environment
       (this as any).memStore = new Map<string, string>();
       this.isConnected = false;
     }
