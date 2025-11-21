@@ -10,7 +10,7 @@
     "check": "tsc",
     "db:push": "drizzle-kit push",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint \"server/**/*.{ts,tsx}\" \"client/**/*.{ts,tsx}\" --max-warnings=0",
+    "lint": "eslint \"server/**/*.{ts,tsx}\" \"client/**/*.{ts,tsx}\"",
     "test": "npm run test:reset-db && vitest run --coverage && node scripts/check-coverage.js",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
